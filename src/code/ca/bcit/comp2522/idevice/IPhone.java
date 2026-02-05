@@ -10,8 +10,9 @@ package ca.bcit.comp2522.idevice;
  */
 class IPhone extends IDevice
 {
-    final static String IPHONE_PURPOSE = "talking";
-    final static double MIN_MINUTES    = 0.0;
+    final static String IPHONE_PURPOSE  = "talking";
+    final static int    IPHONE_HASHCODE = 2007;
+    final static double MIN_MINUTES     = 0.0;
 
     final double phonePlanMinutes;
     final String phonePlanCarrier;
@@ -76,7 +77,7 @@ class IPhone extends IDevice
     }
 
     /**
-     * Prints the details of the Iphone.
+     * Prints the details of the IPhone.
      */
     @Override
     public void printDetails()
@@ -96,7 +97,9 @@ class IPhone extends IDevice
 
         builder = new StringBuilder();
 
-        builder.append("Minutes remaining in Phone plan: ");
+        builder.append("Purpose: ");
+        builder.append(super.toString());
+        builder.append("\nMinutes remaining in Phone plan: ");
         builder.append(phonePlanMinutes);
         builder.append("\nPhone plan carrier: ");
         builder.append(phonePlanCarrier);
@@ -119,9 +122,13 @@ class IPhone extends IDevice
         }
 
         final IPhone iphone;
-        iphone = (IPhone)iphoneO;
+        final boolean ideviceEquals;
 
-        return this.phonePlanMinutes == iphone.phonePlanMinutes;
+        iphone = (IPhone)iphoneO;
+        ideviceEquals = super.equals(iphoneO);
+
+        return this.phonePlanMinutes == iphone.phonePlanMinutes &&
+                ideviceEquals;
     }
 
     /**
@@ -132,6 +139,6 @@ class IPhone extends IDevice
     @Override
     public int hashCode()
     {
-        return 2007;
+        return super.hashCode() + IPHONE_HASHCODE;
     }
 }

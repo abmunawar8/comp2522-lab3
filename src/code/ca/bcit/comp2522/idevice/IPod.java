@@ -10,10 +10,11 @@ package ca.bcit.comp2522.idevice;
  */
 class IPod extends IDevice
 {
-    final static String IPOD_PURPOSE = "music";
-    final static int    MIN_SONGS    = 0;
-    final static int    MAX_SONGS    = 99999999;
-    final static int    MAX_DB       = 130;
+    final static String IPOD_PURPOSE  = "music";
+    final static int    IPOD_HASHCODE = 2001;
+    final static int    MIN_SONGS     = 0;
+    final static int    MAX_SONGS     = 99999999;
+    final static int    MAX_DB        = 130;
 
     final int    songsInStorage;
     final double maxVolumeDB;
@@ -101,7 +102,9 @@ class IPod extends IDevice
 
         builder = new StringBuilder();
 
-        builder.append("Songs in storage: ");
+        builder.append("Purpose: ");
+        builder.append(super.toString());
+        builder.append("\nSongs in storage: ");
         builder.append(songsInStorage);
         builder.append("\n Max Volume in DB: ");
         builder.append(maxVolumeDB);
@@ -124,9 +127,13 @@ class IPod extends IDevice
         }
 
         final IPod ipod;
-        ipod = (IPod)ipodO;
+        final boolean ideviceEquals;
 
-        return this.songsInStorage == ipod.songsInStorage;
+        ipod = (IPod)ipodO;
+        ideviceEquals = super.equals(ipodO);
+
+        return this.songsInStorage == ipod.songsInStorage &&
+                ideviceEquals;
     }
 
     /**
@@ -137,6 +144,6 @@ class IPod extends IDevice
     @Override
     public int hashCode()
     {
-        return 2001;
+        return super.hashCode() + IPOD_HASHCODE;
     }
 }

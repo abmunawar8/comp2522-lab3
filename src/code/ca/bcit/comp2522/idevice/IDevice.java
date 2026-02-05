@@ -10,7 +10,9 @@ package ca.bcit.comp2522.idevice;
  */
 abstract class IDevice
 {
-    private final String purpose;
+    final static int IDEVICE_HASHCODE = 1998;
+
+    final String purpose;
 
     /**
      * Constructs an IDevice object.
@@ -59,16 +61,30 @@ abstract class IDevice
      * @return a String containing all instance variables
      */
     @Override
-    public abstract String toString();
+    public String toString()
+    {
+        return purpose;
+    }
 
     /**
      * Compares this IDevice to another object for equality.
      *
-     * @param IDevice the object to compare
+     * @param ideviceO the object to compare
      * @return true if equal, false otherwise
      */
     @Override
-    public abstract boolean equals(Object IDevice);
+    public boolean equals(final Object ideviceO)
+    {
+        if(!(ideviceO instanceof IDevice))
+        {
+            return false;
+        }
+
+        final IDevice idevice;
+        idevice = (IDevice)ideviceO;
+
+        return this.purpose.equalsIgnoreCase(idevice.purpose);
+    }
 
     /**
      * Returns a hash code value for the object.
@@ -78,6 +94,6 @@ abstract class IDevice
     @Override
     public int hashCode()
     {
-        return 1998;
+        return IDEVICE_HASHCODE;
     }
 }

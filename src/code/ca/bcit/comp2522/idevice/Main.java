@@ -6,6 +6,7 @@ package ca.bcit.comp2522.idevice;
  *
  * @author Abdullah Munawar Set D
  * @author Ryan Guan Set D
+ *
  * @version 1.0
  */
 public class Main

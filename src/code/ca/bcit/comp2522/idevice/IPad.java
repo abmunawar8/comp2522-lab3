@@ -10,7 +10,8 @@ package ca.bcit.comp2522.idevice;
  */
 class IPad extends IDevice
 {
-    final static String IPAD_PURPOSE = "learning";
+    final static String IPAD_PURPOSE  = "learning";
+    final static int    IPAD_HASHCODE = 2010;
 
     final boolean protectiveCase;
     final String  operatingSystem;
@@ -86,7 +87,9 @@ class IPad extends IDevice
 
         builder = new StringBuilder();
 
-        builder.append("Protective Case: ");
+        builder.append("Purpose: ");
+        builder.append(super.toString());
+        builder.append("\nProtective Case: ");
         builder.append(protectiveCase);
         builder.append("\nOperating System: ");
         builder.append(operatingSystem);
@@ -109,9 +112,13 @@ class IPad extends IDevice
         }
 
         final IPad ipad;
-        ipad = (IPad)ipadO;
+        final boolean ideviceEquals;
 
-        return this.operatingSystem.equalsIgnoreCase(ipad.operatingSystem);
+        ipad = (IPad)ipadO;
+        ideviceEquals = super.equals(ipadO);
+
+        return this.operatingSystem.equalsIgnoreCase(ipad.operatingSystem) &&
+                ideviceEquals;
     }
 
     /**
@@ -122,6 +129,6 @@ class IPad extends IDevice
     @Override
     public int hashCode()
     {
-        return 2010;
+        return super.hashCode() + IPAD_HASHCODE;
     }
 }

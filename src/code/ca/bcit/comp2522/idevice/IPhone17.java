@@ -11,7 +11,8 @@ package ca.bcit.comp2522.idevice;
  */
 final class IPhone17 extends IPhone
 {
-    final static int MIN_MEMORY_GB = 0;
+    final static int MIN_MEMORY_GB     = 0;
+    final static int IPHONE17_HASHCODE = 2025;
     
     final boolean highResolutionCamera;
     final int     memoryGB;
@@ -117,10 +118,14 @@ final class IPhone17 extends IPhone
         }
 
         final IPhone17 iphone17;
+        final boolean iphoneEquals;
+
         iphone17 = (IPhone17)iphone17O;
+        iphoneEquals = super.equals(iphone17O);
 
         return this.phonePlanMinutes == iphone17.phonePlanMinutes &&
-                this.highResolutionCamera == iphone17.highResolutionCamera;
+                this.highResolutionCamera == iphone17.highResolutionCamera &&
+                iphoneEquals;
     }
 
     /**
@@ -131,6 +136,6 @@ final class IPhone17 extends IPhone
     @Override
     public int hashCode()
     {
-        return 2025;
+        return super.hashCode() + IPHONE17_HASHCODE;
     }
 }

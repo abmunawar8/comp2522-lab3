@@ -1,9 +1,21 @@
 package ca.bcit.comp2522.idevice;
 
+/**
+ * Models an IDevice with a specific purpose.
+ *
+ * @author Abdullah Munawar Set D
+ * @author Ryan Guan Set D
+ * @version 1.0
+ */
 abstract class IDevice
 {
     private final String purpose;
 
+    /**
+     * Constructs an IDevice.
+     *
+     * @param purpose The specific purpose of this device
+     */
     IDevice(final String purpose)
     {
         validatePurpose(purpose);
@@ -11,28 +23,57 @@ abstract class IDevice
         this.purpose = purpose;
     }
 
+    /*
+     * Validates the purpose.
+     *
+     * @param purpose the purpose to be validated
+     */
     private static void validatePurpose(final String purpose)
     {
         if(purpose == null ||
-                purpose.isBlank())
+            purpose.isBlank())
         {
             throw new IllegalArgumentException("Purpose cannot be null or blank");
         }
     }
 
+    /**
+     * Returns the purpose of the device.
+     *
+     * @return the purpose as a String
+     */
     public String getPurpose()
     {
         return purpose;
     }
 
+    /**
+     * Prints the details of the device instance variables.
+     */
     abstract void printDetails();
 
+    /**
+     * Returns a String representation of the IDevice.
+     *
+     * @return a String containing all instance variables
+     */
     @Override
     public abstract String toString();
 
+    /**
+     * Compares this IDevice to another object for equality.
+     *
+     * @param IDevice the object to compare
+     * @return true if equal, false otherwise
+     */
     @Override
     public abstract boolean equals(Object IDevice);
 
+    /**
+     * Returns a hash code value for the object.
+     *
+     * @return the hash code
+     */
     @Override
     public int hashCode()
     {

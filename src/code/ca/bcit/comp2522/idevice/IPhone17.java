@@ -1,33 +1,79 @@
 package ca.bcit.comp2522.idevice;
 
+/**
+ * Models an IPhone17 with details about the existance of a
+ * high-resolution camera and memory size.
+ *
+ * @author Abdullah Munawar Set D
+ * @author Ryan Guan Set D
+ * @version 1.0
+ */
 final class IPhone17 extends IPhone
 {
+    final static int MIN_MEMORY_GB = 0;
+    
     final boolean highResolutionCamera;
     final int     memoryGB;
 
-    public IPhone17(final double phonePlanMinutes,
-                    final String phonePlanCarrier,
+    /**
+     * Constructs an IPhone17.
+     *
+     * @param phonePlanMinutes     minutes remaining on plan
+     * @param phonePlanCarrier     the cellular carrier
+     * @param highResolutionCamera true if it has a high-res camera
+     * @param memoryGB             gigabytes of memory
+     */
+    public IPhone17(final double  phonePlanMinutes,
+                    final String  phonePlanCarrier,
                     final boolean highResolutionCamera,
-                    final int memoryGB)
+                    final int     memoryGB)
     {
         super(phonePlanMinutes,
                 phonePlanCarrier);
+        
+        validateIPhone17(memoryGB);
 
         this.highResolutionCamera = highResolutionCamera;
         this.memoryGB             = memoryGB;
     }
 
+    /*
+     * Validates the memory size.
+     */
+    private static void validateIPhone17(final int memoryGB)
+    {
+        if (memoryGB <= MIN_MEMORY_GB)
+        {
+            throw new IllegalArgumentException("The amount of memory in gigabytes is invalid");
+        }
+    }
+
+    /**
+     * Prints the details of the IPhone17.
+     */
     @Override
     public void printDetails()
     {
         System.out.println();
     }
+
+    /**
+     * Returns a String representation of the IPhone17.
+     *
+     * @return the device details as a String
+     */
     @Override
     public String toString()
     {
         return "";
     }
 
+    /**
+     * Checks equality based on minutes and camera status.
+     *
+     * @param iphone17O the object to compare
+     * @return true if minutes and camera status match
+     */
     @Override
     public boolean equals(final Object iphone17O)
     {
@@ -43,11 +89,14 @@ final class IPhone17 extends IPhone
                 this.highResolutionCamera == iphone17.highResolutionCamera;
     }
 
+    /**
+     * Returns a hash code value for the IPhone17.
+     *
+     * @return the hash code
+     */
     @Override
     public int hashCode()
     {
         return 2025;
     }
-
-
 }

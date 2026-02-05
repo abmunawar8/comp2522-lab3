@@ -1,7 +1,20 @@
 package ca.bcit.comp2522.idevice;
 
+/**
+ * Instantiates new IDevices and compares instances of
+ * each device type to each other to check for equality.
+ *
+ * @author Abdullah Munawar Set D
+ * @author Ryan Guan Set D
+ * @version 1.0
+ */
 public class Main
 {
+    /**
+     * Drives the program.
+     *
+     * @param args command line arguments (unused)
+     */
     public static void main(final String[] args)
     {
         // Create IPod objects

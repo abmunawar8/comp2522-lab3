@@ -5,9 +5,10 @@ package ca.bcit.comp2522.idevice;
  *
  * @author Abdullah Munawar Set D
  * @author Ryan Guan Set D
+ *
  * @version 1.0
  */
-abstract class IPod extends IDevice
+class IPod extends IDevice
 {
     final static String IPOD_PURPOSE = "music";
     final static int    MIN_SONGS    = 0;
@@ -18,7 +19,7 @@ abstract class IPod extends IDevice
     final double maxVolumeDB;
 
     /**
-     * Constructs an IPod.
+     * Constructs an IPod object.
      *
      * @param songsInStorage the number of songs stored
      * @param maxVolumeDB    the maximum volume in decibels
@@ -35,8 +36,11 @@ abstract class IPod extends IDevice
         this.maxVolumeDB    = maxVolumeDB;
     }
 
-    /*
-     * Validates the IPod's specific parameters.
+    /**
+     * Validates the constructor arguments.
+     *
+     * @param songsInStorage the number of songs stored
+     * @param maxVolumeDB    the maximum volume in decibels
      */
     private static void validateIPod(final int    songsInStorage,
                                      final double maxVolumeDB)
@@ -57,6 +61,35 @@ abstract class IPod extends IDevice
     }
 
     /**
+     * Returns the number of songs in storage.
+     *
+     * @return the songsInStorage
+     */
+    public int getSongsInStorage()
+    {
+        return songsInStorage;
+    }
+
+    /**
+     * Returns the maximum volume in decibels.
+     *
+     * @return the maxVolumeDB
+     */
+    public double getMaxVolumeDB()
+    {
+        return maxVolumeDB;
+    }
+
+    /**
+     * Prints the details of the Ipod.
+     */
+    @Override
+    public void printDetails()
+    {
+        System.out.println(toString());
+    }
+
+    /**
      * Returns a String representation of the IPod.
      *
      * @return the device details as a String
@@ -64,7 +97,16 @@ abstract class IPod extends IDevice
     @Override
     public String toString()
     {
-        return "";
+        final StringBuilder builder;
+
+        builder = new StringBuilder();
+
+        builder.append("Songs in storage: ");
+        builder.append(songsInStorage);
+        builder.append("\n Max Volume in DB: ");
+        builder.append(maxVolumeDB);
+
+        return builder.toString();
     }
 
     /**

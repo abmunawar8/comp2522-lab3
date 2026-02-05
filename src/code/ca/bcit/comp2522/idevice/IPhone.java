@@ -5,9 +5,10 @@ package ca.bcit.comp2522.idevice;
  *
  * @author Abdullah Munawar Set D
  * @author Ryan Guan Set D
+ *
  * @version 1.0
  */
-abstract class IPhone extends IDevice
+class IPhone extends IDevice
 {
     final static String IPHONE_PURPOSE = "talking";
     final static double MIN_MINUTES    = 0.0;
@@ -16,7 +17,7 @@ abstract class IPhone extends IDevice
     final String phonePlanCarrier;
 
     /**
-     * Constructs an IPhone.
+     * Constructs an IPhone object.
      *
      * @param phonePlanMinutes minutes remaining on plan
      * @param phonePlanCarrier the phone plan carrier
@@ -33,8 +34,11 @@ abstract class IPhone extends IDevice
         this.phonePlanCarrier = phonePlanCarrier;
     }
 
-    /*
-     * Validates the IPhone's specific parameters.
+    /**
+     * Validates the constructor arguments.
+     *
+     * @param phonePlanMinutes minutes remaining on plan
+     * @param phonePlanCarrier the phone plan carrier
      */
     private static void validateIphone(final double phonePlanMinutes,
                                        final String phonePlanCarrier)
@@ -52,6 +56,35 @@ abstract class IPhone extends IDevice
     }
 
     /**
+     * Returns the number of minutes remaining on the phone plan.
+     *
+     * @return the phonePlanMinutes
+     */
+    public double getPhonePlanMinutes()
+    {
+        return phonePlanMinutes;
+    }
+
+    /**
+     * Returns the phone plan carrier.
+     *
+     * @return the phonePlanCarrier
+     */
+    public String getPhonePlanCarrier()
+    {
+        return phonePlanCarrier;
+    }
+
+    /**
+     * Prints the details of the Iphone.
+     */
+    @Override
+    public void printDetails()
+    {
+        System.out.println(toString());
+    }
+
+    /**
      * Returns a String representation of the IPhone.
      *
      * @return the device details as a String
@@ -59,7 +92,16 @@ abstract class IPhone extends IDevice
     @Override
     public String toString()
     {
-        return "";
+        final StringBuilder builder;
+
+        builder = new StringBuilder();
+
+        builder.append("Minutes remaining in Phone plan: ");
+        builder.append(phonePlanMinutes);
+        builder.append("\nPhone plan carrier: ");
+        builder.append(phonePlanCarrier);
+
+        return builder.toString();
     }
 
     /**

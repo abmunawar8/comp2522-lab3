@@ -5,6 +5,7 @@ package ca.bcit.comp2522.idevice;
  *
  * @author Abdullah Munawar Set D
  * @author Ryan Guan Set D
+ *
  * @version 1.0
  */
 abstract class IDevice
@@ -12,7 +13,7 @@ abstract class IDevice
     private final String purpose;
 
     /**
-     * Constructs an IDevice.
+     * Constructs an IDevice object.
      *
      * @param purpose The specific purpose of this device
      */
@@ -23,10 +24,10 @@ abstract class IDevice
         this.purpose = purpose;
     }
 
-    /*
-     * Validates the purpose.
+    /**
+     * Validates the constructor arguments.
      *
-     * @param purpose the purpose to be validated
+     * @param purpose The specific purpose of this device
      */
     private static void validatePurpose(final String purpose)
     {
@@ -38,7 +39,7 @@ abstract class IDevice
     }
 
     /**
-     * Returns the purpose of the device.
+     * Returns the purpose of the idevice.
      *
      * @return the purpose as a String
      */

@@ -6,6 +6,7 @@ package ca.bcit.comp2522.idevice;
  *
  * @author Abdullah Munawar Set D
  * @author Ryan Guan Set D
+ *
  * @version 1.0
  */
 final class IPhone17 extends IPhone
@@ -16,7 +17,7 @@ final class IPhone17 extends IPhone
     final int     memoryGB;
 
     /**
-     * Constructs an IPhone17.
+     * Constructs an IPhone17 object.
      *
      * @param phonePlanMinutes     minutes remaining on plan
      * @param phonePlanCarrier     the cellular carrier
@@ -37,8 +38,11 @@ final class IPhone17 extends IPhone
         this.memoryGB             = memoryGB;
     }
 
-    /*
-     * Validates the memory size.
+
+    /**
+     * Validates the constructor arguments.
+     *
+     * @param memoryGB gigabytes of memory
      */
     private static void validateIPhone17(final int memoryGB)
     {
@@ -49,12 +53,32 @@ final class IPhone17 extends IPhone
     }
 
     /**
+     * Returns whether the iPhone 17 has a high-resolution camera.
+     *
+     * @return true if high-res, false otherwise
+     */
+    public boolean isHighResolutionCamera()
+    {
+        return highResolutionCamera;
+    }
+
+    /**
+     * Returns the amount of memory in gigabytes.
+     *
+     * @return the memoryGB
+     */
+    public int getMemoryGB()
+    {
+        return memoryGB;
+    }
+
+    /**
      * Prints the details of the IPhone17.
      */
     @Override
     public void printDetails()
     {
-        System.out.println();
+        System.out.println(toString());
     }
 
     /**
@@ -65,7 +89,17 @@ final class IPhone17 extends IPhone
     @Override
     public String toString()
     {
-        return "";
+        final StringBuilder builder;
+
+        builder = new StringBuilder();
+
+        builder.append(super.toString());
+        builder.append("\nHigh Resolution Camera: ");
+        builder.append(highResolutionCamera);
+        builder.append("\nMemory in GB: ");
+        builder.append(memoryGB);
+
+        return builder.toString();
     }
 
     /**

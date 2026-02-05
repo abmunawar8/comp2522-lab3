@@ -5,9 +5,10 @@ package ca.bcit.comp2522.idevice;
  *
  * @author Abdullah Munawar Set D
  * @author Ryan Guan Set D
+ *
  * @version 1.0
  */
-abstract class IPad extends IDevice
+class IPad extends IDevice
 {
     final static String IPAD_PURPOSE = "learning";
 
@@ -15,7 +16,7 @@ abstract class IPad extends IDevice
     final String  operatingSystem;
 
     /**
-     * Constructs an IPad.
+     * Constructs an IPad object.
      *
      * @param protectiveCase  true if it has a case
      * @param operatingSystem the OS version
@@ -30,8 +31,10 @@ abstract class IPad extends IDevice
         this.operatingSystem = operatingSystem;
     }
 
-    /*
-     * Validates the operating system string.
+    /**
+     * Validates the constructor arguments.
+     *
+     * @param operatingSystem the OS version
      */
     private static void validateIPad(final String operatingSystem)
     {
@@ -43,6 +46,35 @@ abstract class IPad extends IDevice
     }
 
     /**
+     * Returns the IPad's operating system
+     *
+     * @return operatingSystem
+     */
+    public String getOperatingSystem()
+    {
+        return operatingSystem;
+    }
+
+    /**
+     * Returns the IPad's protective case
+     *
+     * @return protectiveCase
+     */
+    public boolean isProtectiveCase()
+    {
+        return protectiveCase;
+    }
+
+    /**
+     * Prints the details of the Ipad.
+     */
+    @Override
+    public void printDetails()
+    {
+        System.out.println(toString());
+    }
+
+    /**
      * Returns a String representation of the IPad.
      *
      * @return the device details as a String
@@ -50,7 +82,16 @@ abstract class IPad extends IDevice
     @Override
     public String toString()
     {
-        return "";
+        final StringBuilder builder;
+
+        builder = new StringBuilder();
+
+        builder.append("Protective Case: ");
+        builder.append(protectiveCase);
+        builder.append("\nOperating System: ");
+        builder.append(operatingSystem);
+
+        return builder.toString();
     }
 
     /**
